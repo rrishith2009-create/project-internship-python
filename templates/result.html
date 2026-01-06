@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 30px; }
+        .result-box { padding: 20px; background-color: #f9f9f9; width: 600px; margin: auto; border: 1px solid #ddd; border-radius: 8px; }
+        /* Flask's url_for links to the static folder correctly */
+        .image-display { max-width: 100%; height: auto; margin-top: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        .emotion-text { font-size: 24px; color: #007bff; font-weight: bold; margin: 15px 0; }
+        .advice-text { background-color: #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .back-link { text-decoration: none; color: #4CAF50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h1>Analysis Complete</h1>
+
+        <img src="{{ url_for('static', filename=image_name) }}" alt="Analyzed Image" class="image-display">
+
+        <p class="emotion-text">Emotion Detected: {{ emotion }}</p>
+
+        <div class="advice-text">
+            <strong>Suggestion:</strong> {{ advice }}
+        </div>
+
+        <a href="/" class="back-link">Analyze another image</a>
+    </div>
+</body>
+</html>
